@@ -5,7 +5,7 @@ from typing import Any
 import redis.asyncio as aioredis
 
 from app.config import settings
-from app.models.coordinator import SlotToken, TriggerPayload
+from app.coordinator.models import SlotToken, TriggerPayload
 
 _redis: aioredis.Redis | None = None
 

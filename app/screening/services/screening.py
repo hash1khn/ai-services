@@ -4,9 +4,9 @@ import logging
 import httpx
 
 from app.config import Settings, get_settings
-from app.models.screening import BatchCandidate, ScreenBatchResponse, ScreenResumeResponse
-from app.prompts.screening import build_screening_messages
-from app.services.openrouter import screen_with_fallback
+from app.screening.models.screening import BatchCandidate, ScreenBatchResponse, ScreenResumeResponse
+from app.screening.prompts.screening import build_screening_messages
+from app.screening.services.openrouter import screen_with_fallback
 
 logger = logging.getLogger(__name__)
 
@@ -51,9 +51,7 @@ async def run_screen_batch(
     settings: Settings | None = None,
     client: httpx.AsyncClient | None = None,
 ) -> ScreenBatchResponse:
-    """
-    items: list of (candidate_label, resume_text)
-    """
+    """items: list of (candidate_label, resume_text)"""
     settings = settings or get_settings()
     if not settings.openrouter_api_key or not settings.openrouter_api_key.get_secret_value().strip():
         raise ValueError("OPENROUTER_API_KEY is not configured.")

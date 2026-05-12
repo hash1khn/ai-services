@@ -3,7 +3,7 @@ import io
 import pytest
 from docx import Document
 
-from app.services.extract import extract_resume_text
+from app.screening.services.extract import extract_resume_text
 
 
 def _minimal_docx_bytes() -> bytes:

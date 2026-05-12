@@ -9,7 +9,7 @@ from typing import Any
 import httpx
 
 from app.config import Settings
-from app.models.screening import ScreeningResult
+from app.screening.models.screening import ScreeningResult
 
 logger = logging.getLogger(__name__)
 

@@ -1,7 +1,7 @@
 import httpx
 
 from app.config import settings
-from app.models.coordinator import SlotToken, TriggerPayload
+from app.coordinator.models import SlotToken, TriggerPayload
 
 TIMEOUT = httpx.Timeout(connect=10.0, read=30.0, write=10.0, pool=5.0)
 

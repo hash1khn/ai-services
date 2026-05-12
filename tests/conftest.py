@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from app.config import get_settings
 from app.main import app
-from app.services import token_store
+from app.coordinator.services import token_store
 
 VALID_KEY = "coordinator_secret_key_min_32_chars_long"
 

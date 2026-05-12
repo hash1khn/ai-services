@@ -1,9 +1,9 @@
 import logging
 
-from app.models.coordinator import TriggerPayload
-from app.services import calendar, email, token_store
-from app.services.calendar import CalendarTokenExpiredError
-from app.services.retry import with_retry
+from app.coordinator.models import TriggerPayload
+from app.coordinator.services import calendar, email, token_store
+from app.coordinator.services.calendar import CalendarTokenExpiredError
+from app.coordinator.services.retry import with_retry
 
 logger = logging.getLogger(__name__)
 

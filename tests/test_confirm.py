@@ -4,8 +4,8 @@ import pytest
 import respx
 import httpx
 
-from app.models.coordinator import TriggerPayload
-from app.services import token_store
+from app.coordinator.models import TriggerPayload
+from app.coordinator.services import token_store
 
 PAYLOAD = TriggerPayload(
     application_id=1,

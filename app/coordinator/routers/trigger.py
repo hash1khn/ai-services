@@ -3,8 +3,8 @@ import asyncio
 from fastapi import APIRouter, Depends, status
 
 from app.dependencies import verify_internal_key
-from app.models.coordinator import TriggerPayload
-from app.pipeline import run_pipeline
+from app.coordinator.models import TriggerPayload
+from app.coordinator.pipeline import run_pipeline
 
 router = APIRouter()
 

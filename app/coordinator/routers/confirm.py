@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Query
 from fastapi.responses import HTMLResponse
 
-from app.services import backend, booking, email, token_store
-from app.services.token_store import TokenAlreadyUsedError, TokenNotFoundError
+from app.coordinator.services import backend, booking, email, token_store
+from app.coordinator.services.token_store import TokenAlreadyUsedError, TokenNotFoundError
 
 router = APIRouter()
 

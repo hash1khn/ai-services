@@ -4,8 +4,8 @@ import httpx
 import pytest
 import respx
 
-from app.models.coordinator import SlotToken, TriggerPayload
-from app.services import email
+from app.coordinator.models import SlotToken, TriggerPayload
+from app.coordinator.services import email
 
 NESTJS_EMAIL_URL = "http://localhost:3001/internal/email/send"
 VALID_KEY = "coordinator_secret_key_min_32_chars_long"

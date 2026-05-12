@@ -4,7 +4,7 @@ import httpx
 import pytest
 import respx
 
-from app.services.calendar import CalendarTokenExpiredError, get_free_slots
+from app.coordinator.services.calendar import CalendarTokenExpiredError, get_free_slots
 
 BUSY_RESPONSE = {
     "calendars": {

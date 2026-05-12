@@ -1,6 +1,6 @@
 import pytest
 
-from app.services.openrouter import parse_screening_json
+from app.screening.services.openrouter import parse_screening_json
 
 
 def test_parse_screening_json_plain() -> None:

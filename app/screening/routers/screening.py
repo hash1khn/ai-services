@@ -6,11 +6,11 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
 from app.config import get_settings
 from app.dependencies import require_internal_api_key
-from app.models.extract import ExtractEmailsResponse
-from app.models.screening import ScreenBatchResponse, ScreenResumeResponse
-from app.services.email_extract import extract_emails_from_text, pick_primary_email
-from app.services.extract import extract_resume_text
-from app.services.screening import get_http_client, run_screen_batch, run_screen_resume
+from app.screening.models.extract import ExtractEmailsResponse
+from app.screening.models.screening import ScreenBatchResponse, ScreenResumeResponse
+from app.screening.services.email_extract import extract_emails_from_text, pick_primary_email
+from app.screening.services.extract import extract_resume_text
+from app.screening.services.screening import get_http_client, run_screen_batch, run_screen_resume
 
 logger = logging.getLogger(__name__)
 
@@ -36,10 +36,6 @@ async def extract_emails(
     resume_file: UploadFile = File(...),
     _: None = Depends(require_internal_api_key),
 ) -> ExtractEmailsResponse:
-    """
-    Parse PDF/DOCX and extract candidate emails without calling the LLM.
-    Used by the backend for deduplication before upload and screening.
-    """
     settings = get_settings()
     data, filename = await _read_upload_limited(resume_file, settings.max_upload_bytes)
     try:
@@ -78,8 +74,6 @@ async def screen_resume(
     except Exception:
         logger.exception("screen-resume failed")
         raise HTTPException(status_code=502, detail="Screening service failed.") from None
-    finally:
-        await client.aclose()
 
 
 @router.post("/screen-batch", response_model=ScreenBatchResponse)
@@ -88,8 +82,6 @@ async def screen_batch(
     resume_files: list[UploadFile] = File(...),
     _: None = Depends(require_internal_api_key),
 ) -> ScreenBatchResponse:
-    if not resume_files:
-        raise HTTPException(status_code=400, detail="At least one resume file is required.")
     settings = get_settings()
     items: list[tuple[str, str]] = []
     for upload in resume_files:
@@ -113,5 +105,3 @@ async def screen_batch(
     except Exception:
         logger.exception("screen-batch failed")
         raise HTTPException(status_code=502, detail="Screening service failed.") from None
-    finally:
-        await client.aclose()

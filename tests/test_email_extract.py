@@ -1,4 +1,4 @@
-from app.services.email_extract import extract_emails_from_text, pick_primary_email
+from app.screening.services.email_extract import extract_emails_from_text, pick_primary_email
 
 
 def test_extract_emails_dedupes_and_orders() -> None:

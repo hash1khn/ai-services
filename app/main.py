@@ -6,9 +6,9 @@ import redis.asyncio as aioredis
 from fastapi import FastAPI
 
 from app.config import settings
-from app.routers import confirm, trigger
-from app.routers.screening import router as screening_router
-from app.services import token_store
+from app.coordinator.routers import confirm, trigger
+from app.coordinator.services import token_store
+from app.screening.routers.screening import router as screening_router
 
 
 def _configure_logging() -> None:
