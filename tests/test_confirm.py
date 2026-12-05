@@ -15,6 +15,7 @@ PAYLOAD = TriggerPayload(
     candidate_name="Alice",
     candidate_email="alice@example.com",
     interviewer_user_id=5,
+    interviewer_email="interviewer@example.com",
     interviewer_calendar_provider="google",
     interviewer_access_token="tok_abc",
     interviewer_refresh_token=None,
@@ -26,7 +27,7 @@ def mock_external(mock_http):
     mock_http.post("https://www.googleapis.com/calendar/v3/calendars/primary/events").mock(
         return_value=httpx.Response(200, json={"id": "evt_1"})
     )
-    mock_http.post("https://api.brevo.com/v3/smtp/email").mock(
+    mock_http.post("http://localhost:3001/internal/email/send").mock(
         return_value=httpx.Response(201, json={"messageId": "msg_1"})
     )
     mock_http.patch(respx.pattern.M(url__regex=r".*internal/applications/1/status.*")).mock(
@@ -44,7 +45,7 @@ async def test_valid_token_confirms_and_calls_backend(fake_redis, client):
         m.post("https://www.googleapis.com/calendar/v3/calendars/primary/events").mock(
             return_value=httpx.Response(200, json={"id": "evt_1"})
         )
-        m.post("https://api.brevo.com/v3/smtp/email").mock(
+        m.post("http://localhost:3001/internal/email/send").mock(
             return_value=httpx.Response(201, json={"messageId": "msg_1"})
         )
         m.patch(url__regex=r"http://localhost:3001/internal/applications/1/status").mock(

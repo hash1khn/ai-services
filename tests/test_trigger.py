@@ -10,6 +10,7 @@ VALID_PAYLOAD = {
     "candidate_name": "Alice",
     "candidate_email": "alice@example.com",
     "interviewer_user_id": 5,
+    "interviewer_email": "interviewer@example.com",
     "interviewer_calendar_provider": "google",
     "interviewer_access_token": "tok_abc",
     "interviewer_refresh_token": None,

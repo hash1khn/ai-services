@@ -41,6 +41,8 @@ async def fake_redis():
 @pytest.fixture
 def client(fake_redis):
     with TestClient(app) as c:
+        # The app lifespan connects a real Redis; swap the fake back in for tests.
+        token_store.set_redis(fake_redis)
         yield c
 
 

@@ -36,7 +36,9 @@ async def confirm(token: str = Query(...)):
     slot_iso = data["slot_iso"]
     application_id = data["application_id"]
 
-    interviewer_email = f"user_{payload_data['interviewer_user_id']}@hrmony.internal"
+    interviewer_email = payload_data.get("interviewer_email") or (
+        f"user_{payload_data['interviewer_user_id']}@hrmony.internal"
+    )
 
     try:
         await booking.create_calendar_event(

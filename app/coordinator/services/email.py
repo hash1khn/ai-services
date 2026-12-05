@@ -1,19 +1,19 @@
 import httpx
 
-from app.config import settings
+from app.config import get_settings
 from app.coordinator.models import SlotToken, TriggerPayload
 
 TIMEOUT = httpx.Timeout(connect=10.0, read=30.0, write=10.0, pool=5.0)
 
 
 def _email_url() -> str:
-    return f"{settings.hrmony_backend_url.rstrip('/')}/internal/email/send"
+    return f"{get_settings().hrmony_backend_url.rstrip('/')}/internal/email/send"
 
 
 def _headers() -> dict[str, str]:
     return {
         "Content-Type": "application/json",
-        "x-internal-api-key": settings.coordinator_internal_api_key,
+        "x-internal-api-key": get_settings().coordinator_internal_api_key,
     }
 
 
@@ -36,7 +36,7 @@ async def send_slot_selection_email(
     slots = [
         {
             "label": t.slot_label,
-            "confirmUrl": f"{settings.webhook_base_url.rstrip('/')}/confirm?token={t.token}",
+            "confirmUrl": f"{get_settings().webhook_base_url.rstrip('/')}/confirm?token={t.token}",
         }
         for t in slot_tokens
     ]

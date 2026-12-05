@@ -1,15 +1,17 @@
 import logging
+import secrets
 
 from fastapi import Header, HTTPException
 
-from app.config import get_settings, settings
+from app.config import get_settings
 
 logger = logging.getLogger(__name__)
 
 
 # --- Coordinator: shared-secret header auth ---
 async def verify_internal_key(x_internal_api_key: str = Header(...)):
-    if x_internal_api_key != settings.coordinator_internal_api_key:
+    expected = get_settings().coordinator_internal_api_key
+    if not expected or not secrets.compare_digest(x_internal_api_key, expected):
         raise HTTPException(status_code=401, detail="Invalid internal API key")
 
 
